@@ -5,6 +5,7 @@ import time
 import os
 import logging
 from pymongo import MongoClient
+from sqlalchemy import create_engine
 from dotenv import load_dotenv
 import smtplib
 from email.message import EmailMessage
@@ -13,8 +14,8 @@ from email.message import EmailMessage
 def load_env():
     load_dotenv()
     config = {
-        'MONGO_URI': os.getenv('MONGO_URI'),
-        'MONGO_DB': os.getenv('MONGO_DB'),
+        'PG_URI': os.getenv('PG_URI'),
+        'PG_TABLE': os.getenv('PG_TABLE'),
         'MONGO_COLLECTION': os.getenv('MONGO_COLLECTION'),
         'SENDER_EMAIL': os.getenv('SENDER_EMAIL'),
         'SENDER_PASSWORD': os.getenv('SENDER_PASSWORD'),
@@ -111,17 +112,16 @@ def read_var_file(file_path, logger):
             df.loc[:, c] = pd.to_numeric(df[c], errors='coerce').fillna(0)
     return df
 
-def save_to_mongodb(df, logger, config):
-    client = MongoClient(config['MONGO_URI'])
-    db = client[config['MONGO_DB']]
-    collection = db[config['MONGO_COLLECTION']]
-    records = df.to_dict(orient='records')
-    if records:
-        result = collection.insert_many(records)
-        logger.info(f"Inserted {len(result.inserted_ids)} records into MongoDB collection '{config['MONGO_COLLECTION']}'")
-    else:
-        logger.info("No records to insert into MongoDB")
-    client.close()
+def save_to_postgresql(df, logger, config):
+    engine = create_engine(config['PG_URI'])
+    table_name = config['PG_TABLE']
+    try:
+        df.to_sql(table_name, engine, if_exists='replace', index=False)
+        logger.info(f"Inserted {len(df)} records into PostgreSQL table '{table_name}'")
+    except Exception as e:
+        logger.error(f"Failed to insert into PostgreSQL: {e}")
+    finally:
+        engine.dispose()
 
 def send_email_with_attachment(config, recipients, subject, body, attachment_path, logger):
     msg = EmailMessage()
@@ -191,9 +191,19 @@ def process_mtf_eligibility(trade_date_str):
     unmatched_var.to_csv(unmatched_var_file, index=False)
     logger.info(f"Unmatched VAR records saved to {unmatched_var_file}")
     merged = pd.merge(
-        category_df, var_df, how='inner',
-        left_on=['ISIN'], right_on=['ISIN']
-    )
+        var_df,
+        category_df[['Security_Symbol']],
+        how='inner',
+        left_on='Symbol',
+        right_on='Security_Symbol'
+    ).drop(columns=['Security_Symbol'])
+
+    logger.info(f"Merged records: {len(merged)}")
+
+    # merged = pd.merge(
+    #     category_df, var_df, how='inner',
+    #     left_on=['ISIN'], right_on=['ISIN']
+    # )
     logger.info(f"Merged records: {len(merged)}")
     merged['DuplicateCount'] = merged.groupby(['Symbol','ISIN'])['ISIN'].transform('count')
     dup_info = merged.groupby(['Symbol','ISIN'])['ISIN'].count().reset_index(name='Count')
@@ -224,7 +234,7 @@ def process_mtf_eligibility(trade_date_str):
     logger.info("Emarg flag set for all records")
     final = calc[['ISIN','Emarg','Symbol','%Terms']].copy()
     initial_cnt = len(final)
-    final = final[final['%Terms'] != 100]
+    final = final[final['%Terms'] <= 100]
     excluded_cnt = initial_cnt - len(final)
     logger.info(f"Excluded {excluded_cnt} records with 100% margin")
     before_dropna = len(final)
@@ -233,7 +243,7 @@ def process_mtf_eligibility(trade_date_str):
     output_file = os.path.join(date_folder, 'mtf_eligibility.csv')
     final.to_csv(output_file, index=False, lineterminator="\n")
     logger.info(f"Saved final output: {output_file}")
-    save_to_mongodb(final, logger, config)
+    save_to_postgresql(final, logger, config)
     subject = f"MTF Eligibility Report for {trade_date_str}"
     body = f"Dear user,\n\nPlease find attached the MTF Eligibility report for {trade_date_str}.\n\nBest regards,\nYour Team"
     send_email_with_attachment(config, config['RECIPIENTS'], subject, body, output_file, logger)

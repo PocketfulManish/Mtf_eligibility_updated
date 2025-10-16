@@ -1,0 +1,28 @@
+2025-10-14 17:49:05,428 - INFO - Processing date: 14-10-2025
+2025-10-14 17:49:05,431 - INFO - Category file missing. Downloading from https://nsearchives.nseindia.com/content/nsccl/C_CATG.T01
+2025-10-14 17:49:05,432 - INFO - Establishing session with NSE
+2025-10-14 17:49:08,747 - INFO - Category file downloaded: ./2025/10/14\C_CATG.T01
+2025-10-14 17:49:08,751 - INFO - VAR file missing. Downloading from https://nsearchives.nseindia.com/archives/nsccl/var/C_VAR1_14102025_1.DAT
+2025-10-14 17:49:08,752 - INFO - Establishing session with NSE
+2025-10-14 17:49:11,570 - INFO - VAR file downloaded: ./2025/10/14\C_VAR1_14102025_1.DAT
+2025-10-14 17:49:11,600 - INFO - Parsed 12572 records from C_CATG.T01
+2025-10-14 17:49:11,642 - INFO - Category file: kept 2177 of 12572 records with Security_Category=1
+2025-10-14 17:49:11,644 - INFO - Category file: kept 2126 of 2177 records with Security_Series='EQ'
+2025-10-14 17:49:11,682 - INFO - Parsed 17429 records from C_VAR1_14102025_1.DAT
+2025-10-14 17:49:11,709 - INFO - VAR file: kept 3868 of 17429 records with Series='EQ'
+2025-10-14 17:49:11,710 - INFO - VAR file: excluded 13561 records with non-EQ series
+2025-10-14 17:49:11,772 - INFO - Unmatched category records saved to ./2025/10/14\unmatched_category_records.csv
+2025-10-14 17:49:11,796 - INFO - Unmatched VAR records saved to ./2025/10/14\unmatched_var_records.csv
+2025-10-14 17:49:11,800 - INFO - Merged records: 2013
+2025-10-14 17:49:11,801 - INFO - Merged records: 2013
+2025-10-14 17:49:11,814 - INFO - Starting margin calculations
+2025-10-14 17:49:11,818 - INFO - Normal_Margin: min=20.00, max=106.78, mean=21.42
+2025-10-14 17:49:11,819 - INFO - VaR_Component: min=16.00, max=80.17, mean=32.41
+2025-10-14 17:49:11,821 - INFO - Raw %Terms: min=20.00, max=106.78, mean=33.59
+2025-10-14 17:49:11,824 - INFO - Floored %Terms: min=20.00, max=106.78, mean=33.59
+2025-10-14 17:49:11,824 - INFO - Emarg flag set for all records
+2025-10-14 17:49:11,827 - INFO - Excluded 2 records with 100% margin
+2025-10-14 17:49:11,829 - INFO - Dropped 0 empty rows
+2025-10-14 17:49:11,836 - INFO - Saved final output: ./2025/10/14\mtf_eligibility.csv
+2025-10-14 17:49:16,810 - INFO - Inserted 2011 records into MongoDB collection 'mtf_eligibility'
+2025-10-14 17:49:20,967 - INFO - Email sent successfully to 5 recipients

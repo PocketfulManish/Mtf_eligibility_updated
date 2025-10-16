@@ -1,0 +1,94 @@
+2025-10-16 13:47:32,598 - INFO - Processing date: 16-10-2025
+2025-10-16 13:47:32,598 - INFO - Category file missing. Downloading from https://nsearchives.nseindia.com/content/nsccl/C_CATG.T01
+2025-10-16 13:47:32,598 - INFO - Establishing session with NSE
+2025-10-16 13:47:35,700 - INFO - Category file downloaded: ./2025/10/16\C_CATG.T01
+2025-10-16 13:47:35,710 - INFO - VAR file missing. Downloading from https://nsearchives.nseindia.com/archives/nsccl/var/C_VAR1_16102025_1.DAT
+2025-10-16 13:47:35,710 - INFO - Establishing session with NSE
+2025-10-16 13:47:38,631 - INFO - VAR file downloaded: ./2025/10/16\C_VAR1_16102025_1.DAT
+2025-10-16 13:47:38,671 - INFO - Parsed 12572 records from C_CATG.T01
+2025-10-16 13:47:38,745 - INFO - Category file: kept 2177 of 12572 records with Security_Category=1
+2025-10-16 13:47:38,748 - INFO - Category file: kept 2126 of 2177 records with Security_Series='EQ'
+2025-10-16 13:47:38,804 - INFO - Parsed 17392 records from C_VAR1_16102025_1.DAT
+2025-10-16 13:47:38,865 - INFO - VAR file: kept 3844 of 17392 records with Series='EQ'
+2025-10-16 13:47:38,866 - INFO - VAR file: excluded 13548 records with non-EQ series
+2025-10-16 13:47:38,977 - INFO - Unmatched category records saved to ./2025/10/16\unmatched_category_records.csv
+2025-10-16 13:47:39,031 - INFO - Unmatched VAR records saved to ./2025/10/16\unmatched_var_records.csv
+2025-10-16 13:47:39,045 - INFO - Merged records: 2010
+2025-10-16 13:47:39,046 - INFO - Merged records: 2010
+2025-10-16 13:47:39,071 - INFO - Starting margin calculations
+2025-10-16 13:47:39,078 - INFO - Normal_Margin: min=20.00, max=106.61, mean=21.41
+2025-10-16 13:47:39,080 - INFO - VaR_Component: min=16.00, max=79.78, mean=32.39
+2025-10-16 13:47:39,085 - INFO - Raw %Terms: min=20.00, max=106.61, mean=33.56
+2025-10-16 13:47:39,090 - INFO - Floored %Terms: min=20.00, max=106.61, mean=33.56
+2025-10-16 13:47:39,092 - INFO - Emarg flag set for all records
+2025-10-16 13:47:39,100 - INFO - Excluded 2 records with 100% margin
+2025-10-16 13:47:39,107 - INFO - Dropped 0 empty rows
+2025-10-16 13:47:39,120 - INFO - Saved final output: ./2025/10/16\mtf_eligibility.csv
+2025-10-16 13:52:43,838 - INFO - Processing date: 16-10-2025
+2025-10-16 13:52:43,839 - INFO - Category file exists: ./2025/10/16\C_CATG.T01 (Modified: 16-10-2025 13:47)
+2025-10-16 13:52:43,839 - INFO - VAR file exists: ./2025/10/16\C_VAR1_16102025_1.DAT (Modified: 16-10-2025 13:47)
+2025-10-16 13:52:43,847 - INFO - Parsed 12572 records from C_CATG.T01
+2025-10-16 13:52:43,878 - INFO - Category file: kept 2177 of 12572 records with Security_Category=1
+2025-10-16 13:52:43,882 - INFO - Category file: kept 2126 of 2177 records with Security_Series='EQ'
+2025-10-16 13:52:43,899 - INFO - Parsed 17392 records from C_VAR1_16102025_1.DAT
+2025-10-16 13:52:43,923 - INFO - VAR file: kept 3844 of 17392 records with Series='EQ'
+2025-10-16 13:52:43,923 - INFO - VAR file: excluded 13548 records with non-EQ series
+2025-10-16 13:52:43,975 - INFO - Unmatched category records saved to ./2025/10/16\unmatched_category_records.csv
+2025-10-16 13:52:43,996 - INFO - Unmatched VAR records saved to ./2025/10/16\unmatched_var_records.csv
+2025-10-16 13:52:44,001 - INFO - Merged records: 2010
+2025-10-16 13:52:44,001 - INFO - Merged records: 2010
+2025-10-16 13:52:44,011 - INFO - Starting margin calculations
+2025-10-16 13:52:44,012 - INFO - Normal_Margin: min=20.00, max=106.61, mean=21.41
+2025-10-16 13:52:44,013 - INFO - VaR_Component: min=16.00, max=79.78, mean=32.39
+2025-10-16 13:52:44,015 - INFO - Raw %Terms: min=20.00, max=106.61, mean=33.56
+2025-10-16 13:52:44,016 - INFO - Floored %Terms: min=20.00, max=106.61, mean=33.56
+2025-10-16 13:52:44,016 - INFO - Emarg flag set for all records
+2025-10-16 13:52:44,018 - INFO - Excluded 2 records with 100% margin
+2025-10-16 13:52:44,019 - INFO - Dropped 0 empty rows
+2025-10-16 13:52:44,022 - INFO - Saved final output: ./2025/10/16\mtf_eligibility.csv
+2025-10-16 13:54:16,095 - INFO - Processing date: 16-10-2025
+2025-10-16 13:54:16,096 - INFO - Category file exists: ./2025/10/16\C_CATG.T01 (Modified: 16-10-2025 13:47)
+2025-10-16 13:54:16,096 - INFO - VAR file exists: ./2025/10/16\C_VAR1_16102025_1.DAT (Modified: 16-10-2025 13:47)
+2025-10-16 13:54:16,106 - INFO - Parsed 12572 records from C_CATG.T01
+2025-10-16 13:54:16,141 - INFO - Category file: kept 2177 of 12572 records with Security_Category=1
+2025-10-16 13:54:16,145 - INFO - Category file: kept 2126 of 2177 records with Security_Series='EQ'
+2025-10-16 13:54:16,227 - INFO - Parsed 17392 records from C_VAR1_16102025_1.DAT
+2025-10-16 13:54:16,293 - INFO - VAR file: kept 3844 of 17392 records with Series='EQ'
+2025-10-16 13:54:16,293 - INFO - VAR file: excluded 13548 records with non-EQ series
+2025-10-16 13:54:16,363 - INFO - Unmatched category records saved to ./2025/10/16\unmatched_category_records.csv
+2025-10-16 13:54:16,399 - INFO - Unmatched VAR records saved to ./2025/10/16\unmatched_var_records.csv
+2025-10-16 13:54:16,404 - INFO - Merged records: 2010
+2025-10-16 13:54:16,405 - INFO - Merged records: 2010
+2025-10-16 13:54:16,413 - INFO - Starting margin calculations
+2025-10-16 13:54:16,414 - INFO - Normal_Margin: min=20.00, max=106.61, mean=21.41
+2025-10-16 13:54:16,416 - INFO - VaR_Component: min=16.00, max=79.78, mean=32.39
+2025-10-16 13:54:16,418 - INFO - Raw %Terms: min=20.00, max=106.61, mean=33.56
+2025-10-16 13:54:16,419 - INFO - Floored %Terms: min=20.00, max=106.61, mean=33.56
+2025-10-16 13:54:16,419 - INFO - Emarg flag set for all records
+2025-10-16 13:54:16,424 - INFO - Excluded 2 records with 100% margin
+2025-10-16 13:54:16,425 - INFO - Dropped 0 empty rows
+2025-10-16 13:54:16,429 - INFO - Saved final output: ./2025/10/16\mtf_eligibility.csv
+2025-10-16 13:54:45,578 - INFO - Processing date: 16-10-2025
+2025-10-16 13:54:45,578 - INFO - Category file exists: ./2025/10/16\C_CATG.T01 (Modified: 16-10-2025 13:47)
+2025-10-16 13:54:45,578 - INFO - VAR file exists: ./2025/10/16\C_VAR1_16102025_1.DAT (Modified: 16-10-2025 13:47)
+2025-10-16 13:54:45,585 - INFO - Parsed 12572 records from C_CATG.T01
+2025-10-16 13:54:45,596 - INFO - Category file: kept 2177 of 12572 records with Security_Category=1
+2025-10-16 13:54:45,598 - INFO - Category file: kept 2126 of 2177 records with Security_Series='EQ'
+2025-10-16 13:54:45,613 - INFO - Parsed 17392 records from C_VAR1_16102025_1.DAT
+2025-10-16 13:54:45,645 - INFO - VAR file: kept 3844 of 17392 records with Series='EQ'
+2025-10-16 13:54:45,646 - INFO - VAR file: excluded 13548 records with non-EQ series
+2025-10-16 13:54:45,682 - INFO - Unmatched category records saved to ./2025/10/16\unmatched_category_records.csv
+2025-10-16 13:54:45,707 - INFO - Unmatched VAR records saved to ./2025/10/16\unmatched_var_records.csv
+2025-10-16 13:54:45,711 - INFO - Merged records: 2010
+2025-10-16 13:54:45,712 - INFO - Merged records: 2010
+2025-10-16 13:54:45,719 - INFO - Starting margin calculations
+2025-10-16 13:54:45,720 - INFO - Normal_Margin: min=20.00, max=106.61, mean=21.41
+2025-10-16 13:54:45,721 - INFO - VaR_Component: min=16.00, max=79.78, mean=32.39
+2025-10-16 13:54:45,723 - INFO - Raw %Terms: min=20.00, max=106.61, mean=33.56
+2025-10-16 13:54:45,724 - INFO - Floored %Terms: min=20.00, max=106.61, mean=33.56
+2025-10-16 13:54:45,724 - INFO - Emarg flag set for all records
+2025-10-16 13:54:45,726 - INFO - Excluded 2 records with 100% margin
+2025-10-16 13:54:45,727 - INFO - Dropped 0 empty rows
+2025-10-16 13:54:45,731 - INFO - Saved final output: ./2025/10/16\mtf_eligibility.csv
+2025-10-16 13:54:48,625 - INFO - Inserted 2008 records into PostgreSQL table 'mtf_eligibility'
+2025-10-16 13:54:53,233 - INFO - Email sent successfully to 5 recipients
